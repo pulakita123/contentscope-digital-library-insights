@@ -6,7 +6,7 @@ The repository root listing confirms that the following project assets are prese
 
 - `Content_Data_original.csv` — original CSV dataset
 - `Content_Data.xlsx` — Excel workbook
-- `Visuilization.pbix` — Power BI report file
+- `Visualization.pbix` — Power BI report file
 - `Business_Problem.docx` — business problem document
 - README and supporting documentation
 
