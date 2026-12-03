@@ -4,7 +4,7 @@ I built this project to understand how a digital content library changes over ti
 
 The project follows a business-analysis approach: define the business questions, translate them into measurable KPIs, organise the data for analysis, and present the results in an interactive dashboard.
 
-**Project files:** [Open the Power BI report](./Visuilization.pbix) · [Review the Excel workbook](./Content_Data.xlsx) · [View the original CSV](./Content_Data_original.csv) · [Business problem document](./Business_Problem.docx)
+**Project files:** [Open the Power BI report](./Visualization.pbix) · [Review the Excel workbook](./Content_Data.xlsx) · [View the original CSV](./Content_Data_original.csv) · [Business problem document](./Business_Problem.docx)
 
 > **Project status:** The repository includes the original CSV, Excel workbook and Power BI report. Their presence is verified, but the workbook calculations, Power Query steps and internal PBIX model have not yet been independently inspected. Exact numerical findings therefore remain unverified. See [Project Status & Reproducibility](docs/PROJECT_STATUS.md).
 
@@ -123,7 +123,7 @@ The exact relationship cardinalities and filter directions must be checked in th
 
 ## How to reproduce the project
 
-The source files are present in the repository as `Content_Data_original.csv`, `Content_Data.xlsx` and `Visuilization.pbix`. The internal workbook and Power BI model have not yet been independently inspected, so I have not invented table names, DAX formulas or numerical results.
+The source files are present in the repository as `Content_Data_original.csv`, `Content_Data.xlsx` and `Visualization.pbix`. The internal workbook and Power BI model have not yet been independently inspected, so I have not invented table names, DAX formulas or numerical results.
 
 To make this project fully reproducible, the repository still needs:
 1. confirmation of the original dataset source and usage terms;
