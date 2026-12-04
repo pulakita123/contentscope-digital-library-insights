@@ -1,38 +1,43 @@
 # Project Status & Reproducibility
 
-## What was available during this repository review
+## Source assets present
 
-The repository root listing confirms that the following project assets are present:
+The repository contains:
+- Content_Data_original.csv — original catalogue metadata
+- Content_Data.xlsx — Excel workbook
+- Visualization.pbix — Power BI report
+- Business_Problem.docx — business problem document
+- Supporting methodology, KPI and findings documentation
 
-- `Content_Data_original.csv` — original CSV dataset
-- `Content_Data.xlsx` — Excel workbook
-- `Visualization.pbix` — Power BI report file
-- `Business_Problem.docx` — business problem document
-- README and supporting documentation
+The Power BI filename is Visualization.pbix.
 
-The files' presence is verified. However, the connected review did not inspect the internal workbook calculations, Power Query steps or PBIX model, so their implementation and exact numerical outputs remain to be validated.
+## Independent source-data checks completed
 
-## What has been documented
+The original CSV was independently profiled:
+- 8,807 rows and 8,807 unique show_id values
+- 6,131 Movies and 2,676 TV Shows
+- 10 blank date_added values
+- 4 blank ratings
+- 831 blank country values
+- 10,012 title-country assignments and 19,323 title-genre assignments after splitting multi-valued fields
 
-- Business problem and stakeholder needs
-- Business questions and KPI definitions
-- Planned data model and bridge-table approach
-- Human-readable analysis methodology
-- Qualitative findings already stated in the original README
-- Requirements-to-KPI traceability
-- Limitations and future improvements
+These figures describe the source CSV. They do not prove that the workbook or PBIX uses the same transformations or displays the same measures.
 
-## What is still needed for a fully reproducible portfolio project
+## Still to validate in Excel and Power BI
 
-| Asset | Why it is needed |
+| Asset / check | Required validation |
 |---|---|
-| Original dataset source and licence/terms | Confirm attribution and redistribution permissions |
-| Power BI PBIX (present) | Inspect relationships, measures, visuals and slicers |
-| Exact DAX measures | Let reviewers understand the KPI logic |
-| Data preparation steps or Power Query notes | Explain how raw fields become model tables |
-| Verified numeric findings | Support quantified business conclusions |
-| Screenshots of all dashboard pages | Show the report clearly in the repository |
+| Excel workbook | Inspect source steps, formulas, data types and row counts |
+| Power Query | Confirm date parsing, null handling, country/genre splitting and duplicate treatment |
+| Data model | Inspect relationships, cardinality, filter direction and bridge-table behaviour |
+| DAX measures | Compare distinct-title measures with independent source calculations |
+| Dashboard | Check KPI cards, slicers, cross-filtering and totals |
+| Dataset attribution | Confirm original source and applicable redistribution terms |
 
-## Important note
+## Important modelling note
 
-The documentation deliberately avoids inventing dataset provenance, exact numeric results or DAX code. The source assets are already present; the next step is to inspect them, validate the measures and complete the checks in [Methodology](METHODOLOGY.md).
+Country and genre are multi-valued attributes. A title may contribute to more than one country or genre assignment. Group-level counts can therefore sum to more than the total number of titles. Use distinct title counts for category measures and document the intended denominator.
+
+## Evidence boundary
+
+Source-data profiling is complete for the CSV. Internal Excel and PBIX calculations have not been inspected, so those deliverables should not yet be described as fully validated.
