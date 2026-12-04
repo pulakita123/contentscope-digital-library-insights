@@ -6,7 +6,7 @@ The project follows a business-analysis approach: define the business questions,
 
 **Project files:** [Open the Power BI report](./Visualization.pbix) · [Review the Excel workbook](./Content_Data.xlsx) · [View the original CSV](./Content_Data_original.csv) · [Business problem document](./Business_Problem.docx)
 
-> **Project status:** The repository includes the original CSV, Excel workbook and Power BI report. Their presence is verified, but the workbook calculations, Power Query steps and internal PBIX model have not yet been independently inspected. Exact numerical findings therefore remain unverified. See [Project Status & Reproducibility](docs/PROJECT_STATUS.md).
+> **Independent source-data QA:** The CSV contains 8,807 unique titles: 6,131 movies and 2,676 TV shows. It has 10 blank addition dates, 4 blank ratings and 831 blank country fields. The Excel workbook and PBIX internals have not been inspected, so these are source-CSV results—not validated dashboard outputs. See [Key Findings](docs/KEY_FINDINGS.md) and [Project Status](docs/PROJECT_STATUS.md).
 
 ---
 
@@ -52,18 +52,15 @@ I approached this as a content strategy and business operations problem. The aim
 
 The measures should use distinct title identifiers where available. Country and genre are multi-valued attributes in many catalogue datasets, so their contribution should be analysed through bridge tables rather than by treating comma-separated text as a single country or genre.
 
-## What the analysis indicates
+## What the source data shows
 
-The original dashboard notes the following patterns:
+- The catalogue contains **8,807 unique titles**: **6,131 movies (69.6%)** and **2,676 TV shows (30.4%)**.
+- The `date_added` field is blank for 10 titles. Recorded additions span 2008–2021. The highest addition year is **2019 (2,016 titles)**, followed by 2020 (1,879), 2018 (1,649) and 2021 (1,498). Additions did not increase continuously every year.
+- Between 2015 and 2021, TV Show additions rose from 26 to 505 (about 19.4 times), while movie additions rose from 56 to 993 (about 17.7 times). TV Shows grew slightly faster proportionally over this interval, but movies remain the larger catalogue format overall.
+- Country is blank for 831 titles. Splitting populated country values produces **10,012 title-country assignments**; the United States has the most (3,690). Splitting genre values produces **19,323 title-genre assignments**, led by International Movies (2,752), Dramas (2,427) and Comedies (1,674).
+- Four titles have a blank rating.
 
-- Content additions increased in later years.
-- Series content grew faster than movie content over time.
-- Content sourcing became more geographically diverse.
-- Country and genre contributions can be explored interactively.
-
-These are descriptive observations from the dashboard, not evidence that a particular business decision caused the changes. Exact values and the period covered should be added to the findings once the source data and PBIX are restored to the repository and the measures have been independently checked.
-
-See [Key Findings & Interpretation](docs/KEY_FINDINGS.md) for the interpretation and the evidence still required.
+These figures were recalculated from `Content_Data_original.csv`. Multi-country and multi-genre assignment counts are not unique-title counts and should not be added to derive catalogue size. The PBIX model and visuals still need independent validation. See [Key Findings](docs/KEY_FINDINGS.md).
 
 ## How I approached the analysis
 
